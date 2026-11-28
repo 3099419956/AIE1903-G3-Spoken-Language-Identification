@@ -1,0 +1,35 @@
+name: frontend-check
+
+on:
+  pull_request:
+    paths:
+      - "scripts/presentacoach/**"
+      - "scripts/demo_server.py"
+      - "tests/test_presentacoach_static.py"
+      - ".github/workflows/frontend-check.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/presentacoach/**"
+      - "scripts/demo_server.py"
+      - "tests/test_presentacoach_static.py"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript
+        run: |
+          node --check scripts/presentacoach/app.js
+          node --check scripts/presentacoach/i18n.js
+          node --check scripts/presentacoach/config.js
+      - name: Validate frontend contract
+        run: python -m unittest discover -s tests -p "test_presentacoach_static.py" -v

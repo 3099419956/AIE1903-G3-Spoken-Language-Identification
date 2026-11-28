@@ -10,6 +10,8 @@
 >
 > 怎么跑：见 `docs/CODE.md` 与 `scripts/README.md`。
 > 展示内容和 15 分钟页面安排：见 `docs/MIDTERM.md`。
+> 期末 PresentaCoach 前端：运行 `scripts/demo_server.py` 后打开
+> `http://127.0.0.1:8765/presentacoach/`。
 
 ## 项目目标
 
@@ -36,7 +38,10 @@
 ├── docs/        # 项目记录、报告和展示材料
 ├── notebooks/   # 占位，里面没有实验
 ├── outputs/     # 生成结果（不提交到 Git）
-├── scripts/     # 推理、网页和评测。没有训练
+├── scripts/
+│   ├── demo/    # 期中 LID 演示页
+│   ├── presentacoach/ # 期末三语演讲教练前端
+│   └── ...      # 推理和评测。没有训练
 └── src/         # 占位，里面没有可运行代码
 ```
 
@@ -97,6 +102,6 @@ python -m compileall -q scripts
 | Member | Contribution |
 |--------|--------------|
 | Qian Chen | Collected test materials, assisted with testing, and created and managed the GitHub repository. |
-| Zhu Zhiming | Built the demo website and validated the model's accuracy. |
+| Zhu Zhiming | Built the demo website and the multilingual PresentaCoach final-project frontend, and validated the model's accuracy. |
 | Han Sihao | Studied the original research paper. |
 | Fan Rui | Implemented code to address technical challenges, developed and refined the frontend, and designed testing and optimization strategies and evaluated their effectiveness. |
