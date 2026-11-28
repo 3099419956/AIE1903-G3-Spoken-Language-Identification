@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17384d">
+  <title>PresentaCoach 声演教练</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <button class="brand" data-go="home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="brand-copy">
+          <strong>PresentaCoach</strong>
+          <small>声演教练</small>
+        </span>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-go="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          工作台
+        </button>
+        <button class="nav-item" data-go="studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0h2Z"/></svg>
+          新建练习
+        </button>
+        <button class="nav-item" data-go="report" data-demo-report>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm8 1.5V8h3.5L14 4.5ZM8 12h8v-2H8v2Zm0 4h8v-2H8v2Zm0 4h5v-2H8v2Z"/></svg>
+          示例报告
+        </button>
+        <button class="nav-item" data-go="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 7.75 10H17.6A6 6 0 1 1 16.24 7.76L13 11h8V3l-2.32 2.32A8 8 0 0 0 12 4Zm-1 4v5l4 2 .9-1.8-2.9-1.44V8h-2Z"/></svg>
+          练习记录
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Audio-LLM</strong>
+          <small id="api-status">演示模式 · 使用缓存结果</small>
+        </div>
+      </div>
+
+      <div class="profile">
+        <span class="avatar">Z</span>
+        <div>
+          <strong>Zhu Zhiming</strong>
+          <small>前端与交互</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">AI Presentation Practice</span>
+          <h1 id="page-title">练习工作台</h1>
+        </div>
+        <div class="top-actions">
+          <label class="language-select" title="Language" data-label="简体中文">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.5 8h-3a13.8 13.8 0 0 0-1.18-5.08A7.02 7.02 0 0 1 18.5 11ZM12 5.02c.62.65 1.5 2.51 1.68 5.98h-3.36c.18-3.47 1.06-5.33 1.68-5.98ZM12 13c-.62.65-1.5 2.51-1.68 5.98h3.36C13.5 15.51 12.62 13.65 12 13Zm-3.32-2H5.5a7.02 7.02 0 0 1 4.18-5.08A13.8 13.8 0 0 0 8.68 11Zm-3.18 2h3.18a13.8 13.8 0 0 0 1.18 5.98A7.02 7.02 0 0 1 5.5 13Zm9.82 5.98A13.8 13.8 0 0 0 16.5 13h3.18a7.02 7.02 0 0 1-4.36 5.98Z"/></svg>
+            <span class="sr-only">Language</span>
+            <select id="language-select" aria-label="Language">
+              <option value="zh-Hans">简体中文</option>
+              <option value="zh-Hant">繁體中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <button class="icon-button" aria-label="通知">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 11a2 2 0 0 0 4 0h-4Z"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="new-practice-button" data-go="studio">
+            <span>＋</span> 开始练习
+          </button>
+        </div>
+      </header>
+
+      <section class="screen is-active" id="screen-home" aria-labelledby="home-title">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-copy">
+              <span class="pill pill-warm">下一次 Pre，先从听清自己开始</span>
+              <h2 id="home-title">把“练过了”<br>变成“这次真的讲清楚了”。</h2>
+              <p>上传一段练习录音，我们先帮你确认没有听清的句子，再从发音、语法、节奏和内容结构四个方面给出可以马上修改的建议。</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-go="studio">
+                  上传练习音频
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.2 5.4 5.4 5.4a1 1 0 0 1-1.4 1.4L13 7.99V19a1 1 0 1 1-2 0V8l-4.2 4.2a1 1 0 1 1-1.4-1.4l5.4-5.4a1.7 1.7 0 0 1 2.4 0Z"/></svg>
+                </button>
+                <button class="text-button" data-go="report" data-demo-report>看看一份完整报告 <span>↗</span></button>
+              </div>
+            </div>
+            <div class="sound-card" aria-label="语音波形示意">
+              <div class="sound-top">
+                <span class="record-dot"></span>
+                <span>Practice 03</span>
+                <span>01:07</span>
+              </div>
+              <div class="waveform">
+                <i style="--h:18%"></i><i style="--h:32%"></i><i style="--h:54%"></i>
+                <i style="--h:38%"></i><i style="--h:68%"></i><i style="--h:76%"></i>
+                <i style="--h:46%"></i><i style="--h:83%"></i><i style="--h:57%"></i>
+                <i style="--h:36%"></i><i style="--h:74%"></i><i style="--h:62%"></i>
+                <i style="--h:29%"></i><i style="--h:48%"></i><i style="--h:22%"></i>
+              </div>
+              <div class="sound-caption">
+                <span>英语课程展示</span>
+                <span>语速稍快 · 2 处长停顿</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>真正有用的反馈，不是告诉你“不够好”，而是让你知道下一遍具体改哪里。</p>
+            <span class="quote-by">PresentaCoach 的训练原则</span>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ONE PRACTICE, FOUR SIGNALS</span>
+            <h2>一份反馈，四种视角</h2>
+          </div>
+          <span class="muted-tag">形成性反馈，不做考试认证</span>
+        </div>
+        <div class="metric-grid">
+          <button class="metric-card coral" data-go="studio">
+            <span class="metric-icon">⌁</span>
+            <strong>发音清晰度</strong>
+            <p>找出真正影响理解的词与音，而不是用口音给人扣分。</p>
+            <span class="metric-link">开始检测 <b>→</b></span>
+          </button>
+          <button class="metric-card blue" data-go="studio">
+            <span class="metric-icon">Aa</span>
+            <strong>语法正确度</strong>
+            <p>保留你的原意，指出表达不自然和语义不完整的句子。</p>
+            <span class="metric-link">查看示例 <b>→</b></span>
+          </button>
+          <button class="metric-card green" data-go="studio">
+            <span class="metric-icon">Ⅱ</span>
+            <strong>流利度与表现</strong>
+            <p>结合停顿、重音、语速和填充词，看见听众实际听到的节奏。</p>
+            <span class="metric-link">开始检测 <b>→</b></span>
+          </button>
+          <button class="metric-card amber" data-go="studio">
+            <span class="metric-icon">≋</span>
+            <strong>内容与结构</strong>
+            <p>检查开头、重点、论据和结尾，找出真正需要重写的段落。</p>
+            <span class="metric-link">查看示例 <b>→</b></span>
+          </button>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="recent-panel">
+            <div class="panel-title">
+              <h3>最近练习</h3>
+              <button class="text-button" data-go="history">全部记录</button>
+            </div>
+            <button class="recent-item" data-go="report" data-demo-report>
+              <span class="recent-icon peach">英</span>
+              <span class="recent-main">
+                <strong>Why accessible design matters</strong>
+                <small>今天 10:42 · 1 分 12 秒</small>
+              </span>
+              <span class="mini-score">82</span>
+              <span class="trend up">+6</span>
+            </button>
+            <button class="recent-item" data-go="report" data-demo-report>
+              <span class="recent-icon sage">英</span>
+              <span class="recent-main">
+                <strong>AI with Chinese characteristics</strong>
+                <small>昨天 20:18 · 2 分 04 秒</small>
+              </span>
+              <span class="mini-score">76</span>
+              <span class="trend">初稿</span>
+            </button>
+          </article>
+
+          <article class="tip-panel">
+            <span class="eyebrow">TODAY'S FOCUS</span>
+            <h3>先让听众听懂，再追求“说得漂亮”。</h3>
+            <p>本次练习建议重点观察关键词重音。先把核心观点读清楚，再处理语速和句子润色。</p>
+            <button class="text-button" data-go="studio">开始 60 秒热身 <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-studio" aria-labelledby="studio-title">
+        <div class="page-heading">
+          <button class="back-button" data-go="home">← 返回工作台</button>
+          <span class="pill">新建练习</span>
+          <h2 id="studio-title">先告诉我们，这次要讲什么？</h2>
+          <p>资料越清楚，反馈就越具体。你也可以直接使用示例音频快速查看完整流程。</p>
+        </div>
+
+        <div class="studio-layout">
+          <form id="practice-form" class="setup-card">
+            <div class="form-section">
+              <div class="form-heading">
+                <span>01</span>
+                <div>
+                  <h3>练习音频</h3>
+                  <p>支持 WAV、MP3、M4A，建议 30 秒至 10 分钟。</p>
+                </div>
+              </div>
+              <label class="drop-zone" id="drop-zone">
+                <input id="audio-input" type="file" accept="audio/*,.wav,.mp3,.m4a">
+                <span class="upload-orbit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L8 9m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+                </span>
+                <strong>拖入录音，或点击选择文件</strong>
+                <small id="file-label">还没有选择音频</small>
+              </label>
+              <div class="inline-actions">
+                <button class="secondary-button" type="button" id="sample-button">
+                  <span class="play-icon">▶</span> 使用示例音频
+                </button>
+                <button class="ghost-button" type="button" id="record-button">
+                  <span class="record-mini"></span> 现场录音
+                </button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-heading">
+                <span>02</span>
+                <div>
+                  <h3>演讲信息</h3>
+                  <p>这些信息会帮助系统判断篇幅和表达是否合适。</p>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field field-wide">
+                  <span>演讲主题</span>
+                  <input id="topic-input" type="text" value="Why accessible design matters" placeholder="例如：我的期末项目汇报">
+                </label>
+                <label class="field">
+                  <span>目标听众</span>
+                  <select id="audience-input">
+                    <option>大学课堂</option>
+                    <option>比赛评委</option>
+                    <option>项目投资人</option>
+                    <option>社团成员</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>预计时长</span>
+                  <select id="duration-input">
+                    <option>3 分钟</option>
+                    <option selected>5 分钟</option>
+                    <option>8 分钟</option>
+                    <option>10 分钟</option>
+                  </select>
+                </label>
+                <label class="field field-wide">
+                  <span>提纲或核心内容（可选）</span>
+                  <textarea id="outline-input" rows="4" placeholder="例如：问题背景 → 三个观察 → 案例 → 结论"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <span class="privacy-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>
+                音频仅用于本次练习分析
+              </span>
+              <button class="primary-button" type="submit">开始分析 <span>→</span></button>
+            </div>
+          </form>
+
+          <aside class="process-card">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h3>系统会陪你走完这五步</h3>
+            <ol class="process-list">
+              <li><span>1</span><div><strong>听清</strong><small>转写音频并标出不确定片段</small></div></li>
+              <li><span>2</span><div><strong>确认</strong><small>由你确认真正想表达的意思</small></div></li>
+              <li><span>3</span><div><strong>理解</strong><small>Audio-LLM 分析语气、停顿和重点</small></div></li>
+              <li><span>4</span><div><strong>修改</strong><small>保留个人表达，整理讲稿逻辑</small></div></li>
+              <li><span>5</span><div><strong>复盘</strong><small>生成带证据的练习报告</small></div></li>
+            </ol>
+            <div class="api-chip">
+              <span class="pulse-dot"></span>
+              <div><strong>Audio-LLM API</strong><small>直接听取音频，而不是只读文字</small></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-processing" aria-labelledby="processing-title">
+        <div class="processing-wrap">
+          <span class="pill pill-warm">正在分析</span>
+          <h2 id="processing-title">先听清你的表达。</h2>
+          <p>大约需要几秒。系统会保留原始录音，不删除停顿和语气。</p>
+          <div class="processing-orbit">
+            <div class="voice-core">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="processing-steps">
+            <div class="processing-step is-complete"><i>✓</i><span>音频解码</span></div>
+            <div class="processing-step is-complete"><i>✓</i><span>语音转写</span></div>
+            <div class="processing-step is-active"><i></i><span>Audio-LLM 理解</span></div>
+            <div class="processing-step"><i></i><span>整理反馈</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-confirm" aria-labelledby="confirm-title">
+        <div class="page-heading compact-heading">
+          <span class="pill">需要你确认</span>
+          <h2 id="confirm-title">先确认一下，你刚才想说的是这个意思吗？</h2>
+          <p>有两处内容与你的发音或连读有关。确认后我们才会继续改稿，不会替你猜。</p>
+        </div>
+
+        <div class="confirm-layout">
+          <div class="transcript-card">
+            <div class="panel-title">
+              <div>
+                <span class="eyebrow">RAW TRANSCRIPT</span>
+                <h3>系统听到的内容</h3>
+              </div>
+              <span class="time-chip">01:07</span>
+            </div>
+            <p class="reading-copy">
+              Today I want to talk about accessible design. Good design is not only
+              <mark class="mark-yellow">about making things beautiful</mark>. It is also about
+              making sure every voice can be heard and that the message stays with them
+              <mark class="mark-yellow">after the room clears</mark>.
+            </p>
+            <p class="reading-copy">
+              In my project, I focused on three parts: clear structure, readable visuals,
+              and a calm pace. These choices helped the audience follow the story without
+              extra explanation.
+            </p>
+            <div class="audio-strip">
+              <button class="round-play" aria-label="播放录音">▶</button>
+              <div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span>00:31 / 01:07</span>
+            </div>
+          </div>
+
+          <aside class="confidence-panel">
+            <span class="eyebrow">2 LOW-CONFIDENCE MOMENTS</span>
+            <div class="confidence-card">
+              <span class="confidence-time">00:25</span>
+              <p>这里可能是连读，你更想表达的是：</p>
+              <label class="choice-row"><input type="radio" name="guess-1" checked> about making things beautiful</label>
+              <label class="choice-row"><input type="radio" name="guess-1"> about making things useful</label>
+            </div>
+            <div class="confidence-card">
+              <span class="confidence-time">00:39</span>
+              <p>最后几个词没有被清楚识别：</p>
+              <input class="confirm-input" value="after the room clears" aria-label="修改低置信度句子">
+            </div>
+            <button class="primary-button full-width" data-go="editor">确认内容，继续分析 <span>→</span></button>
+            <button class="ghost-button full-width" data-go="studio">重新录制这一段</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-editor" aria-labelledby="editor-title">
+        <div class="page-heading compact-heading">
+          <span class="pill">修改稿已生成</span>
+          <h2 id="editor-title">你的表达已经更顺，但没有变成另一个人。</h2>
+          <p>灰底是原文，蓝字是建议。可以逐条接受，也可以回到自己的说法。</p>
+        </div>
+
+        <div class="editor-layout">
+          <article class="script-card">
+            <div class="panel-title">
+              <div>
+                <span class="eyebrow">SPEECH DRAFT</span>
+                <h3>Accessible design starts with listening</h3>
+              </div>
+              <div class="segmented" role="group" aria-label="稿件视图">
+                <button class="is-active">修改稿</button>
+                <button>原稿</button>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>
+                Today, I want to explain why accessible design matters.
+                <span class="insert">Good design should not only look beautiful; it should also feel understandable.</span>
+              </p>
+              <p>
+                My project focuses on three parts:
+                <span class="highlight-blue">a clear structure, readable visuals, and a calm speaking pace.</span>
+                These choices help the audience follow the story without extra explanation.
+              </p>
+              <p>
+                In my first draft, I spent too long on the background.
+                <span class="highlight-green">I moved the core example earlier</span>, so the listener can understand the point within the first minute.
+              </p>
+            </div>
+            <div class="editor-footer">
+              <span>共修改 6 处 · 预计朗读 4 分 38 秒</span>
+              <button class="primary-button" data-go="report">生成完整报告 <span>→</span></button>
+            </div>
+          </article>
+
+          <aside class="suggestion-panel">
+            <div class="panel-title">
+              <div>
+                <span class="eyebrow">COACH NOTES</span>
+                <h3>为什么这样改</h3>
+              </div>
+              <span class="count-badge">6</span>
+            </div>
+            <div class="note-item">
+              <span class="note-number">1</span>
+              <div>
+                <strong>把核心观点提早</strong>
+                <p>原稿前 42 秒都在介绍背景。听众需要先知道“为什么值得听”。</p>
+                <button>查看原文</button>
+              </div>
+            </div>
+            <div class="note-item">
+              <span class="note-number">2</span>
+              <div>
+                <strong>减少一口气读完的长句</strong>
+                <p>“Good design should not only...” 连续出现三个信息点，建议拆成两句。</p>
+                <button>播放对应片段</button>
+              </div>
+            </div>
+            <div class="note-item">
+              <span class="note-number">3</span>
+              <div>
+                <strong>关键词需要更明确的停顿</strong>
+                <p>在 “clear structure” 和 “calm speaking pace” 前各留约 0.4 秒。</p>
+                <button>听标准示范</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-report" aria-labelledby="report-title">
+        <div class="report-head">
+          <div>
+            <span class="pill pill-warm">练习报告 · 11 月 28 日</span>
+            <h2 id="report-title">这版已经能让听众跟上你的思路。</h2>
+            <p>下一步最值得做的是放慢关键词前后的语速。内容和结构已经可以进入最后彩排。</p>
+          </div>
+          <div class="overall-score" aria-label="综合评分 82 分">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50"></circle>
+              <circle class="score-ring" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div><strong>82</strong><span>综合表现</span></div>
+          </div>
+        </div>
+
+        <div class="report-metrics">
+          <article class="report-metric">
+            <div><span>发音清晰度</span><strong>78</strong></div>
+            <div class="progress"><i style="width:78%"></i></div>
+            <p>2 个关键词需要重点练习</p>
+          </article>
+          <article class="report-metric">
+            <div><span>语法正确度</span><strong>88</strong></div>
+            <div class="progress"><i style="width:88%"></i></div>
+            <p>句式自然，长句已拆分</p>
+          </article>
+          <article class="report-metric">
+            <div><span>流利度与表现</span><strong>74</strong></div>
+            <div class="progress"><i style="width:74%"></i></div>
+            <p>语速偏快，出现 3 次长停顿</p>
+          </article>
+          <article class="report-metric">
+            <div><span>内容与结构</span><strong>84</strong></div>
+            <div class="progress"><i style="width:84%"></i></div>
+            <p>开头已缩短，例子更靠前</p>
+          </article>
+        </div>
+
+        <div class="report-grid">
+          <article class="annotated-card">
+            <div class="panel-title">
+              <div>
+                <span class="eyebrow">ANNOTATED SCRIPT</span>
+                <h3>带批注讲稿</h3>
+              </div>
+              <div class="legend">
+                <span><i class="red"></i>错音</span>
+                <span><i class="yellow"></i>断句</span>
+                <span><i class="blue"></i>改写</span>
+              </div>
+            </div>
+            <p>
+              Today, I want to explain why <span class="mark-coral">accessible</span> design matters.
+              Good design should not only look beautiful; it should also feel understandable.
+            </p>
+            <p>
+              My project focuses on three parts: a clear structure, readable visuals, and a calm
+              speaking pace. These choices help the audience follow the story without extra explanation.
+            </p>
+            <p>
+              In my first draft, I spent too long on the background.
+              <mark class="mark-yellow">I moved the core example earlier</mark>, so the listener can
+              understand the point within the first minute.
+            </p>
+            <div class="inline-coach">
+              <span>Audio-LLM 观察</span>
+              <p>你在 “audience” 和 “explanation” 之间明显加快。建议在两句之间停顿 0.5 秒，并在关键词上轻微加重。</p>
+            </div>
+          </article>
+
+          <aside class="focus-card">
+            <span class="eyebrow">NEXT TAKE</span>
+            <h3>下一次只改这两件事</h3>
+            <div class="focus-item">
+              <span>01</span>
+              <div>
+                <strong>放慢关键词</strong>
+                <p>accessible, audience, explanation。先单独读三遍，再放回句子。</p>
+              </div>
+            </div>
+            <div class="focus-item">
+              <span>02</span>
+              <div>
+                <strong>在转折前停半秒</strong>
+                <p>“In my first draft” 前先吸气，让听众知道你要进入例子。</p>
+              </div>
+            </div>
+            <div class="strength-note">
+              <strong>值得保留</strong>
+              <p>开头的问题意识和最后的个人例子很自然，不需要写成更“正式”的模板。</p>
+            </div>
+            <button class="primary-button full-width" data-go="studio">再练一遍 <span>↻</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-history" aria-labelledby="history-title">
+        <div class="page-heading compact-heading">
+          <span class="pill">练习记录</span>
+          <h2 id="history-title">回头看，进步会更具体。</h2>
+          <p>比较两次录音的语速、停顿和可理解度，而不是只看一个总分。</p>
+        </div>
+        <div class="history-grid">
+          <article class="history-chart">
+            <div class="panel-title">
+              <div><span class="eyebrow">PROGRESS</span><h3>最近四次练习</h3></div>
+              <span class="trend up">整体 +11</span>
+            </div>
+            <div class="bars">
+              <div><i style="height:52%"></i><span>10/21</span></div>
+              <div><i style="height:64%"></i><span>11/02</span></div>
+              <div><i style="height:70%"></i><span>11/16</span></div>
+              <div class="current"><i style="height:82%"></i><span>11/28</span></div>
+            </div>
+          </article>
+          <article class="history-list-card">
+            <h3>本周练习</h3>
+            <button class="history-row" data-go="report" data-demo-report>
+              <span><strong>Why accessible design matters</strong><small>今天 10:42</small></span>
+              <b>82</b><em>表现最好</em>
+            </button>
+            <button class="history-row" data-go="report" data-demo-report>
+              <span><strong>AI with Chinese characteristics</strong><small>昨天 20:18</small></span>
+              <b>76</b><em>需要再练</em>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

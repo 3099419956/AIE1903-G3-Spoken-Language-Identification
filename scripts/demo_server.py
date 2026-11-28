@@ -1,6 +1,7 @@
 """Local HTML demo: dataset clips + your own recording -> MMS-LID-126 Top-5."""
 import io
 import json
+import mimetypes
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,6 +28,7 @@ HOST = "127.0.0.1"
 PORT = 8765
 ROOT = Path(__file__).resolve().parent
 HTML = ROOT / "demo" / "index.html"
+PRESENTACOACH_DIR = ROOT / "presentacoach"
 SAMPLE_DIR = ROOT / "samples"
 RECORD_DIR = ROOT / "recordings"
 
@@ -146,10 +148,39 @@ class Handler(BaseHTTPRequestHandler):
         raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self._send(code, raw, "application/json; charset=utf-8")
 
+    def _redirect(self, location: str) -> None:
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def do_GET(self) -> None:
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
             self._send(200, HTML.read_bytes(), "text/html; charset=utf-8")
+            return
+        if path == "/presentacoach":
+            self._redirect("/presentacoach/")
+            return
+        if path == "/presentacoach/":
+            self._send(
+                200,
+                (PRESENTACOACH_DIR / "index.html").read_bytes(),
+                "text/html; charset=utf-8",
+            )
+            return
+        if path.startswith("/presentacoach/"):
+            relative_path = path.removeprefix("/presentacoach/")
+            candidate = (PRESENTACOACH_DIR / relative_path).resolve()
+            root_dir = PRESENTACOACH_DIR.resolve()
+            if candidate != root_dir and root_dir not in candidate.parents:
+                self._json(404, {"error": "not found"})
+                return
+            if not candidate.is_file():
+                self._json(404, {"error": "not found"})
+                return
+            ctype = mimetypes.guess_type(candidate.name)[0] or "application/octet-stream"
+            self._send(200, candidate.read_bytes(), ctype)
             return
         if path.startswith("/sample-audio/"):
             key = path.rsplit("/", 1)[-1]
